@@ -1,6 +1,6 @@
-@if (Href is null || !Enable)
+@if (Href is null || Disabled)
 {
-    <button class="reu-button @(Active ? "active" : "") @(Enable ? "" : "disabled") @GetVariantClass() @CssClass"
+    <button class="reu-button @(Active ? "active" : "") @(Disabled ? "disabled" : "") @GetVariantClass() @CssClass"
             disabled="@Disabled"
             @onclick="OnClick"
             data-reu-tooltip="@Tooltip"
@@ -11,7 +11,7 @@
 else if (NavLink)
 {
     <NavLink href="@Href"
-             class="@($"reu-button {(Enable ? "" : "disabled")} {GetVariantClass()} {CssClass}")"
+             class="@($"reu-button {GetVariantClass()} {CssClass}")"
              data-reu-tooltip="@Tooltip"
              @attributes="AdditionalAttributes">
         @ChildContent
@@ -20,7 +20,7 @@ else if (NavLink)
 else
 {
     <a href="@Href"
-       class="reu-button @(Active ? "active" : "") @(Enable ? "" : "disabled") @GetVariantClass() @CssClass"
+       class="reu-button @(Active ? "active" : "") @GetVariantClass() @CssClass"
        data-reu-tooltip="@Tooltip"
        @attributes="AdditionalAttributes">
         @ChildContent
@@ -32,7 +32,7 @@ else
     public RenderFragment? ChildContent { get; set; }
 
     /// <summary>
-    /// The URL the button links to. If null, renders as a button element.
+    /// The URL the button links to. If null, or if the button is disabled, renders as a button element.
     /// </summary>
     [Parameter]
     public string? Href { get; set; }
@@ -50,10 +50,10 @@ else
     public bool Active { get; set; }
 
     /// <summary>
-    /// Whether the button is enabled.
+    /// Whether the button is disabled.
     /// </summary>
     [Parameter]
-    public bool Enable { get; set; } = true;
+    public bool Disabled { get; set; }
 
     /// <summary>
     /// Whether to render as a NavLink when Href is provided.
@@ -81,11 +81,6 @@ else
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IDictionary<string, object>? AdditionalAttributes { get; set; }
-
-    /// <summary>
-    /// Whether the button is disabled.
-    /// </summary>
-    public bool Disabled => !Enable;
 
     private string GetVariantClass()
     {

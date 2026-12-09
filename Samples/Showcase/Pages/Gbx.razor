@@ -21,8 +21,8 @@
     <ReuCheckbox IsCheckedChanged="isChecked => showTypes = isChecked" IsChecked="@showTypes">Types</ReuCheckbox>
     <ReuCheckbox IsCheckedChanged="isChecked => ignore = isChecked" IsChecked="@ignore">Ignore instead of fade</ReuCheckbox>
     <div class="undo-redo">
-        <ReuButton Enable="history.CanUndo" OnClick="() => history.Undo()">Undo</ReuButton>
-        <ReuButton Enable="history.CanRedo" OnClick="() => history.Redo()">Redo</ReuButton>
+        <ReuButton Disabled="!history.CanUndo" OnClick="() => history.Undo()">Undo</ReuButton>
+        <ReuButton Disabled="!history.CanRedo" OnClick="() => history.Redo()">Redo</ReuButton>
     </div>
 </div>
 <div class="tree">

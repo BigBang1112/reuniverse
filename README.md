@@ -91,10 +91,10 @@ To use the components:
 A versatile button component that can render as a link or a button with various styles and behaviors.
 
 - Allows HTML content (has `ChildContent`).
-- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`.
+- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`. A disabled button always renders as a disabled `<button>`, ignoring `Href`.
 - `OnClick` - Callback invoked when the button is clicked. **(requires interactivity)**
 - `Active` - Whether the button is in an active state.
-- `Enable` - Whether the button is enabled.
+- `Disabled` - Whether the button is disabled.
 - `NavLink` - Whether to render as a Blazor `NavLink` (only when `Href` is set).
 - `Variant` - The variant style of the button (`Default`, `Blue`, `Yellow`, `Red`).
 - `Tooltip` - The tooltip text to display on hover or keyboard focus (uses `data-reu-tooltip`).
@@ -265,10 +265,10 @@ A horizontal (or vertical) list container and its items.
 **`<ReuListItem>`**
 
 - Allows HTML content (has `ChildContent`).
-- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`.
+- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`. A disabled item always renders as a disabled `<button>`, ignoring `Href`.
 - `OnClick` - Callback invoked when the item is clicked. **(requires interactivity)**
 - `Active` - Whether the item is in an active state.
-- `Enable` - Whether the item is enabled.
+- `Disabled` - Whether the item is disabled.
 - `NavLink` - Whether to render as a Blazor `NavLink` (only when `Href` is set).
 - `CssClass` - Additional CSS classes to apply to the item element.
 - Additional attributes are passed to the item element.
@@ -279,7 +279,7 @@ Example:
 <ReuList Panel="true" Wrap="true">
     <ReuListItem>Item A</ReuListItem>
     <ReuListItem Active="true">Item B (active)</ReuListItem>
-    <ReuListItem Enable="false">Item C (disabled)</ReuListItem>
+    <ReuListItem Disabled="true">Item C (disabled)</ReuListItem>
 </ReuList>
 ```
 
@@ -566,7 +566,7 @@ A button that opens a file picker and uploads the selected files.
 - `MaxFileCount` - Maximum number of files allowed to upload. Null means no limit. **Make sure to set limits if in serverside interactivity!**
 - `MaxFileSize` - Maximum file size in bytes. Null means no limit. **Make sure to set limits if in serverside interactivity!**
 - `Accept` - A comma-separated list of file types or unique file type specifiers describing which file types to allow.
-- `Enable` - Whether the button is enabled.
+- `Disabled` - Whether the button is disabled.
 - `Variant` - The variant style of the button (`Default`, `Blue`, `Yellow`, `Red`).
 - `Tooltip` - The tooltip text to display on hover or keyboard focus (uses `data-reu-tooltip`).
 - `LoaderSize` - The size of the in-progress loader in pixels.

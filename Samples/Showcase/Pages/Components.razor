@@ -26,12 +26,12 @@
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
         <ReuButton Tooltip="This button is enabled">Enabled button</ReuButton>
-        <ReuButton Enable="false">Disabled button</ReuButton>
-        <ReuButton Variant="ReuButtonVariant.Blue" Enable="false">Disabled blue button</ReuButton>
+        <ReuButton Disabled="true">Disabled button</ReuButton>
+        <ReuButton Variant="ReuButtonVariant.Blue" Disabled="true">Disabled blue button</ReuButton>
         <ReuButton Variant="ReuButtonVariant.Red">Red button</ReuButton>
 
         <ReuButton Href="https://gbx.tools" Variant="ReuButtonVariant.Yellow">Enabled link</ReuButton>
-        <ReuButton Href="https://gbx.tools" Variant="ReuButtonVariant.Yellow" Enable="false">Disabled link</ReuButton>
+        <ReuButton Href="https://gbx.tools" Variant="ReuButtonVariant.Yellow" Disabled="true">Disabled link</ReuButton>
     </div>
     <div>
         <h2 class="element">&lt;ReuExpansionPanels&gt;</h2>
@@ -193,8 +193,8 @@
         <h2 class="element">&lt;ReuObjectTree&gt;</h2>
         <ReuCheckbox IsCheckedChanged="OnTypesChanged" IsChecked="@showTypes">Types</ReuCheckbox>
         <div class="undo-redo">
-            <ReuButton Enable="history.CanUndo" OnClick="() => history.Undo()">Undo</ReuButton>
-            <ReuButton Enable="history.CanRedo" OnClick="() => history.Redo()">Redo</ReuButton>
+            <ReuButton Disabled="!history.CanUndo" OnClick="() => history.Undo()">Undo</ReuButton>
+            <ReuButton Disabled="!history.CanRedo" OnClick="() => history.Redo()">Redo</ReuButton>
         </div>
     </div>
     <div style="overflow: auto">
@@ -231,8 +231,8 @@
     <div>
         <h2 class="element">&lt;ReuHexEditor&gt;</h2>
         <div class="undo-redo">
-            <ReuButton Enable="hexHistory.CanUndo" OnClick="() => hexHistory.Undo()">Undo</ReuButton>
-            <ReuButton Enable="hexHistory.CanRedo" OnClick="() => hexHistory.Redo()">Redo</ReuButton>
+            <ReuButton Disabled="!hexHistory.CanUndo" OnClick="() => hexHistory.Undo()">Undo</ReuButton>
+            <ReuButton Disabled="!hexHistory.CanRedo" OnClick="() => hexHistory.Redo()">Redo</ReuButton>
         </div>
     </div>
     <div>

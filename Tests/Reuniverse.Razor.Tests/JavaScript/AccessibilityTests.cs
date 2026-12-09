@@ -111,7 +111,7 @@ public class AccessibilityTests : BrowserTestBase
             RenderMarkup<ReuButton>(p => p.Add(x => x.Variant, ReuButtonVariant.Blue).AddChildContent("Blue")),
             RenderMarkup<ReuButton>(p => p.Add(x => x.Variant, ReuButtonVariant.Yellow).AddChildContent("Yellow")),
             RenderMarkup<ReuButton>(p => p.Add(x => x.Variant, ReuButtonVariant.Red).AddChildContent("Red")),
-            RenderMarkup<ReuButton>(p => p.Add(x => x.Enable, false).AddChildContent("Disabled")),
+            RenderMarkup<ReuButton>(p => p.Add(x => x.Disabled, true).AddChildContent("Disabled")),
             RenderMarkup<ReuButton>(p => p.Add(x => x.Href, "/page").AddChildContent("Link")),
             RenderMarkup<ReuThemeToggle>());
 
@@ -147,7 +147,7 @@ public class AccessibilityTests : BrowserTestBase
                 .Add(x => x.Panel, true)
                 .AddChildContent<ReuListItem>(i => i.Add(x => x.Active, true).AddChildContent("Active"))
                 .AddChildContent<ReuListItem>(i => i.AddChildContent("Other"))
-                .AddChildContent<ReuListItem>(i => i.Add(x => x.Enable, false).AddChildContent("Disabled"))),
+                .AddChildContent<ReuListItem>(i => i.Add(x => x.Disabled, true).AddChildContent("Disabled"))),
             RenderMarkup<ReuFooter>(p => p
                 .Add(x => x.CopyrightContent, "© 2026 Reuniverse")
                 .Add(x => x.LinkContent, builder =>

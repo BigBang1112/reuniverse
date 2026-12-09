@@ -2,13 +2,13 @@
 @implements IAsyncDisposable
 
 @* a label rather than a button, as a button cannot hold the input, and the label's text names it *@
-<label class="reu-button reu-upload-button @(dragged ? "active" : null) @(Enable ? null : "disabled") @VariantClass @CssClass"
+<label class="reu-button reu-upload-button @(dragged ? "active" : null) @(Disabled ? "disabled" : null) @VariantClass @CssClass"
        data-reu-tooltip="@Tooltip">
     @if (RendererInfo.IsInteractive)
     {
         @ChildContent
         <input type="file"
-               disabled="@(!Enable)"
+               disabled="@Disabled"
                aria-label="@(ChildContent is null ? (Directory ? "Choose a folder" : "Choose files") : null)"
                @ref="inputFileUpload"
                @ondragenter="DragEnter"
@@ -46,10 +46,10 @@
     public RenderFragment? ChildContent { get; set; }
 
     /// <summary>
-    /// Whether the button is enabled.
+    /// Whether the button is disabled.
     /// </summary>
     [Parameter]
-    public bool Enable { get; set; } = true;
+    public bool Disabled { get; set; }
 
     /// <summary>
     /// The variant style of the button.
@@ -85,11 +85,6 @@
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IDictionary<string, object>? AdditionalAttributes { get; set; }
-
-    /// <summary>
-    /// Whether the button is disabled.
-    /// </summary>
-    public bool Disabled => !Enable;
 
     /// <summary>
     /// Callback invoked when files are uploaded.

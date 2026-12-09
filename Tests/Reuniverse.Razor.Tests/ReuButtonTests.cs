@@ -36,7 +36,7 @@ public class ReuButtonTests : BunitContext
     public async Task Render_WithHrefWhenDisabled_RendersDisabledButton()
     {
         // Act
-        var cut = Render<ReuButton>(parameters => parameters.Add(x => x.Href, "/page").Add(x => x.Enable, false));
+        var cut = Render<ReuButton>(parameters => parameters.Add(x => x.Href, "/page").Add(x => x.Disabled, true));
 
         // Assert
         await Assert.That(cut.Find("button").HasAttribute("disabled")).IsTrue();
