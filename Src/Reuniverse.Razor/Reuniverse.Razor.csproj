@@ -11,8 +11,16 @@
         <PackageTags>reuniverse, razor, blazor, gbx</PackageTags>
         <PackageReleaseNotes>
 - **Added .NET 11 support**
-- Added a theme for QuickGrid with `Theme="reu"`, which `reuniverse.css` styles together with its `Paginator`, as an alternative to `ReuDataTable`. Reuniverse.Razor only provides the styles, so apps reference the QuickGrid package themselves. On .NET 11, QuickGrid keeps sorting and paging in the address, with links that also work without interactivity
+- **Added a QuickGrid theme** with `Theme="reu"` as an alternative to `ReuDataTable`
+  - `reuniverse.css` styles the grid together with its `Paginator`, while apps reference the QuickGrid package themselves
+  - On .NET 11, QuickGrid keeps sorting and paging in the address, with links that also work without interactivity
+- **Replaced `Enable` with `Disabled`** on `ReuButton`, `ReuListItem` and `ReuUploadButton`, so `Enable="false"` becomes `Disabled="true"`
 - Added `reu-table-scroll` to let a wide table scroll sideways
+- `ReuListItem` with `Href` now renders as a disabled button when disabled, instead of a link that could still be followed
+- `ReuHexEditor` and `ReuLogs` render more rows ahead, so fast scrolling shows fewer blank rows
+- `ReuHexEditor`, `ReuLogs` and upload components no longer throw when the circuit disconnects
+- Fixed the brand in `ReuNavMenu` wrapping or shrinking on narrow screens
+- Fixed the colors of icons in plain buttons in the light theme
         </PackageReleaseNotes>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
     </PropertyGroup>
