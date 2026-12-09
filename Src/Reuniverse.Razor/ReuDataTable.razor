@@ -75,7 +75,7 @@
     @if (PageCount > 1 && RendererInfo.IsInteractive)
     {
         <nav class="pagination" aria-label="@PaginationLabel">
-            <ReuButton Enable="@(page > 1 && !loading)" OnClick="() => GoToPageAsync(page - 1)">Previous</ReuButton>
+            <ReuButton Disabled="@(page <= 1 || loading)" OnClick="() => GoToPageAsync(page - 1)">Previous</ReuButton>
             @foreach (var number in VisiblePages())
             {
                 if (number == 0)
@@ -86,12 +86,12 @@
                 {
                     var target = number;
                     <ReuButton Active="@(target == page)"
-                               Enable="@(target != page && !loading)"
+                               Disabled="@(target == page || loading)"
                                aria-current="@(target == page ? "page" : null)"
                                OnClick="() => GoToPageAsync(target)">@target</ReuButton>
                 }
             }
-            <ReuButton Enable="@(page < PageCount && !loading)" OnClick="() => GoToPageAsync(page + 1)">Next</ReuButton>
+            <ReuButton Disabled="@(page >= PageCount || loading)" OnClick="() => GoToPageAsync(page + 1)">Next</ReuButton>
             <small>@totalCount.ToString("N0", CultureInfo.CurrentCulture) @CountLabel</small>
         </nav>
     }

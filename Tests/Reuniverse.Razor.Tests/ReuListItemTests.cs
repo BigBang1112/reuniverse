@@ -36,7 +36,7 @@ public class ReuListItemTests : BunitContext
     public async Task Render_WhenDisabled_DisablesButton()
     {
         // Act
-        var cut = Render<ReuListItem>(parameters => parameters.Add(x => x.Enable, false));
+        var cut = Render<ReuListItem>(parameters => parameters.Add(x => x.Disabled, true));
 
         // Assert
         await Assert.That(cut.Find("button").HasAttribute("disabled")).IsTrue();

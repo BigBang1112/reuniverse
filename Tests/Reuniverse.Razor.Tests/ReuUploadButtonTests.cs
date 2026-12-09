@@ -321,7 +321,7 @@ public class ReuUploadButtonTests : ReuUploadTestBase
         // Act
         var cut = Render<ReuUploadButton>(parameters => parameters
             .Add(x => x.Variant, ReuButtonVariant.Blue)
-            .Add(x => x.Enable, false));
+            .Add(x => x.Disabled, true));
 
         // Assert
         var label = cut.Find(".reu-upload-button");

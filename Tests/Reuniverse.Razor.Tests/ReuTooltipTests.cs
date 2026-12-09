@@ -83,7 +83,7 @@ public class ReuTooltipTests : ReuObjectTreeTestBase
     public async Task Render_DisabledButtonWithTooltip_KeepsTooltip()
     {
         // Act
-        var cut = Render<ReuButton>(parameters => parameters.Add(x => x.Tooltip, "Hint").Add(x => x.Enable, false));
+        var cut = Render<ReuButton>(parameters => parameters.Add(x => x.Tooltip, "Hint").Add(x => x.Disabled, true));
 
         // Assert
         await Assert.That(cut.Find("button").GetAttribute(TooltipAttribute)).IsEqualTo("Hint");

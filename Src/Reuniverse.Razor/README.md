@@ -119,10 +119,10 @@ To use the components:
 A versatile button component that can render as a link or a button with various styles and behaviors.
 
 - Allows HTML content (has `ChildContent`).
-- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`.
+- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`. A disabled button always renders as a disabled `<button>`, ignoring `Href`.
 - `OnClick` - Callback invoked when the button is clicked. **(requires interactivity)**
 - `Active` - Whether the button is in an active state.
-- `Enable` - Whether the button is enabled.
+- `Disabled` - Whether the button is disabled.
 - `NavLink` - Whether to render as a Blazor `NavLink` (only when `Href` is set).
 - `Variant` - The variant style of the button (`Default`, `Blue`, `Yellow`, `Red`).
 - `Tooltip` - The tooltip text to display on hover or keyboard focus (uses `data-reu-tooltip`).
@@ -292,10 +292,10 @@ A horizontal (or vertical) list container and its items.
 **`<ReuListItem>`**
 
 - Allows HTML content (has `ChildContent`).
-- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`.
+- `Href` - If set, renders as `<a>`; otherwise, renders as `<button>`. A disabled item always renders as a disabled `<button>`, ignoring `Href`.
 - `OnClick` - Callback invoked when the item is clicked. **(requires interactivity)**
 - `Active` - Whether the item is in an active state.
-- `Enable` - Whether the item is enabled.
+- `Disabled` - Whether the item is disabled.
 - `NavLink` - Whether to render as a Blazor `NavLink` (only when `Href` is set).
 - `CssClass` - Additional CSS classes.
 - Additional attributes are passed to the item element.
@@ -306,7 +306,7 @@ Example:
 <ReuList Panel="true" Wrap="true">
     <ReuListItem>Item A</ReuListItem>
     <ReuListItem Active="true">Item B (active)</ReuListItem>
-    <ReuListItem Enable="false">Item C (disabled)</ReuListItem>
+    <ReuListItem Disabled="true">Item C (disabled)</ReuListItem>
 </ReuList>
 ```
 
@@ -545,8 +545,8 @@ A component to display object properties in a tree structure.
 The tree does not show any undo controls itself, so call `Undo()` and `Redo()` from your own buttons or shortcuts. Edits happen inside the tree, so subscribe to `Changed` to keep `CanUndo` and `CanRedo` up to date on your page. Call `Clear()` when the tree starts showing a different object, as the steps still edit the previous one.
 
 ```cshtml
-<ReuButton Enable="history.CanUndo" OnClick="() => history.Undo()">Undo</ReuButton>
-<ReuButton Enable="history.CanRedo" OnClick="() => history.Redo()">Redo</ReuButton>
+<ReuButton Disabled="!history.CanUndo" OnClick="() => history.Undo()">Undo</ReuButton>
+<ReuButton Disabled="!history.CanRedo" OnClick="() => history.Redo()">Redo</ReuButton>
 <ReuObjectTree Value="obj" History="history"></ReuObjectTree>
 
 @code {
@@ -764,6 +764,42 @@ A table with sortable columns and pages, styled after the tables of envimix: no 
         <ReuButton Href="@record.ReplayUrl">Replay</ReuButton>
     </ReuDataColumn>
 </ReuDataTable>
+```
+
+### QuickGrid theme
+
+`reuniverse.css` has a theme for [QuickGrid](https://learn.microsoft.com/aspnet/core/blazor/components/quickgrid). Reuniverse.Razor only provides the styles, so reference the `Microsoft.AspNetCore.Components.QuickGrid` package in the app.
+
+- `Theme="reu"` on `<QuickGrid>` applies the theme.
+- `Class="fit"` on a column makes it only as wide as its content. `Align="Align.End"` aligns it to the right.
+- `<small>` in a `TemplateColumn` shows a dimmed second line.
+- `<Paginator>` gets buttons in the look of `<ReuButton>`. It has no theme of its own, so every paginator is styled this way.
+- `<div class="reu-table-scroll">` around a grid with a `min-width` lets it scroll sideways instead of squeezing its columns.
+
+On .NET 11, sorting and paging keep their state in the address (`page`, `sort` and `direction`, or with a prefix from `QueryParameterNameOptions`), with links that also work without interactivity. On .NET 9 and 10, they need interactivity. `RowClass` needs .NET 10 or later.
+
+A `PropertyColumn` sorts only with `Sortable="true"`, while a `TemplateColumn` sorts when given `SortBy`. Give `Items` the same `IQueryable` on every render, as another instance loads the items again.
+
+```cshtml
+<div class="reu-table-scroll">
+    <QuickGrid Items="records" Pagination="pagination" Theme="reu" style="min-width: 28rem">
+        <PropertyColumn Title="#" Property="r => r.Rank" Class="fit" Sortable="true" IsDefaultSortColumn="true" />
+        <TemplateColumn Title="Player" SortBy="byNickname">
+            @context.Nickname
+            <small>@context.Login</small>
+        </TemplateColumn>
+        <PropertyColumn Title="Time" Property="r => r.Time" Format="m\:ss\.fff" Sortable="true" />
+        <TemplateColumn Title="Download" Class="fit">
+            <ReuButton Href="@context.ReplayUrl">Replay</ReuButton>
+        </TemplateColumn>
+    </QuickGrid>
+</div>
+<Paginator State="pagination" />
+
+@code {
+    private static readonly GridSort<Record> byNickname = GridSort<Record>.ByAscending(r => r.Nickname);
+    private readonly PaginationState pagination = new() { ItemsPerPage = 20 };
+}
 ```
 
 ### `<ReuExpansionPanels>` and `<ReuExpansionPanel>`

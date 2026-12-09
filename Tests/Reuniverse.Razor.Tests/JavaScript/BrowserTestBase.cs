@@ -6,6 +6,7 @@ namespace Reuniverse.Razor.Tests.JavaScript;
 /// Runs the real scripts in a real browser. Requests to a made-up origin are answered here, so the
 /// pages get working storage and module imports without hosting anything.
 /// </summary>
+[ParallelLimiter<BrowserParallelLimit>]
 public abstract class BrowserTestBase
 {
     protected const string TooltipSelector = ".reu-tooltip";
